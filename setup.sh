@@ -2,6 +2,11 @@
 
 set -euo pipefail
 
+if [[ $(uname -s) != Darwin ]]; then
+  echo 'This setup is for macOS. On Debian or Ubuntu, run bash setup-linux.sh.' >&2
+  exit 1
+fi
+
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 
 load_homebrew() {

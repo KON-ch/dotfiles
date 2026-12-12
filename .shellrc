@@ -1,3 +1,10 @@
+if [ -d "$HOME/.local/bin" ]; then
+  case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$PATH:$HOME/.local/bin" ;;
+  esac
+fi
+
 alias ls="ls -F"
 alias ll="ls -lA"
 alias la="ls -A"
