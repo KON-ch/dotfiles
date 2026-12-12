@@ -30,7 +30,7 @@ if ! load_homebrew; then
 fi
 
 brew install git
-brew install --cask docker-desktop google-chrome visual-studio-code firefox microsoft-edge zoom
+brew install --cask codex
 
 for config_file in .zshrc .bash_profile .bashrc .shellrc; do
   source_file="$script_dir/$config_file"
