@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-dotfiles_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+cd -P -- "$(dirname -- "$0")"
 
 for name in .shellrc .bashrc .bash_profile .zshrc; do
-  source_file="$dotfiles_dir/$name"
+  source_file="$PWD/$name"
   target="$HOME/$name"
 
-  if [[ ! -f "$source_file" ]]; then
-    echo "Missing dotfile: $source_file" >&2
-    exit 1
-  fi
   if [[ "$target" -ef "$source_file" ]]; then
     continue
   fi

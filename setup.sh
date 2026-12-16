@@ -3,7 +3,7 @@
 set -euo pipefail
 
 if [[ $(uname -s) != Darwin ]]; then
-  echo 'This setup is for macOS. On Debian or Ubuntu, run bash setup-linux.sh.' >&2
+  echo 'This setup is for macOS.' >&2
   exit 1
 fi
 
@@ -35,6 +35,7 @@ if ! load_homebrew; then
 fi
 
 brew install git
+brew install mise
 brew install --cask codex
 
 for config_file in .zshrc .bash_profile .bashrc .shellrc; do

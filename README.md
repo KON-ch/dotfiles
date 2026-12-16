@@ -8,19 +8,19 @@ macOS 向けの開発環境、Zsh/Bash 設定、アプリケーションをセ�
 bash setup.sh
 ```
 
-Homebrew が未導入の場合は導入し、Git と Codex CLI をインストールします。Git の依存パッケージは Homebrew が導入します。
+Homebrew が未導入の場合は導入し、Git、mise、Codex CLI をインストールします。Git の依存パッケージは Homebrew が導入します。
 
 `~/.zshrc`、`~/.bash_profile`、`~/.bashrc`、`~/.shellrc` が存在しない場合は、このリポジトリ内の対応するファイルへのシンボリックリンクを作成します。Git・Docker のエイリアスと関数は `.shellrc` で共有します。既存ファイルは変更しません。
 
-## Linux（Debian / Ubuntu）
+## Linux
 
-Zsh、Git、Codex CLI を導入します。一般ユーザーで実行すると、システムパッケージの導入に `sudo` を使います。Codex CLI は実行ユーザーの `~/.local/bin` に入ります。
+このリポジトリをクローンしたディレクトリで `install.sh` を実行し、シェル設定を適用します。
 
 ```sh
-bash setup-linux.sh
+bash install.sh
 ```
 
-このリポジトリのシェル設定も使う場合は、続けて `bash install.sh` を実行してターミナルを開き直します。`.shellrc` が `~/.local/bin` を `PATH` に追加します。自分のシェル設定を使う場合は、その設定で `~/.local/bin` を `PATH` に追加してください。
+Git や Codex CLI など、使うツールは環境に合わせて別途インストールします。
 
 ## RubyMine Dev Container
 
@@ -28,7 +28,6 @@ bash setup-linux.sh
 
 ```sh
 git clone git@github.com:KON-ch/dotfiles.git "$HOME/dotfiles"
-bash "$HOME/dotfiles/setup-linux.sh"
 bash "$HOME/dotfiles/install.sh"
 ```
 
