@@ -1,3 +1,21 @@
+if [[ $OSTYPE == darwin* && $- == *i* ]]; then
+  if [[ -n ${ZSH_VERSION:-} ]]; then
+    mise_shell=zsh
+  else
+    mise_shell=bash
+  fi
+
+  for mise_bin in mise /opt/homebrew/bin/mise /usr/local/bin/mise; do
+    if command -v "$mise_bin" >/dev/null 2>&1; then
+      if mise_activation=$("$mise_bin" activate "$mise_shell"); then
+        eval "$mise_activation"
+      fi
+      break
+    fi
+  done
+  unset mise_shell mise_bin mise_activation
+fi
+
 alias ls="ls -F"
 alias ll="ls -lA"
 alias la="ls -A"
