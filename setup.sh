@@ -42,10 +42,30 @@ for config_file in .zshrc .bash_profile .bashrc .shellrc; do
   source_file="$script_dir/$config_file"
   target_file="$HOME/$config_file"
 
-  if [ ! -e "$target_file" ] && [ ! -L "$target_file" ]; then
-    ln -s "$source_file" "$target_file"
-    echo "Created $target_file -> $source_file"
+  if [[ -L "$target_file" ]]; then
+    continue
   fi
+
+  # An existing Bash login profile controls whether it loads ~/.bashrc.
+  if [[ "$config_file" == .bash_profile && -e "$target_file" ]]; then
+    continue
+  fi
+
+  if [[ -e "$target_file" && ! -f "$target_file" ]]; then
+    echo "Cannot add a source line to $target_file" >&2
+    exit 1
+  fi
+
+  printf -v source_line 'source %q' "$source_file"
+  if [[ -f "$target_file" ]]; then
+    if grep -Fxq -- "$source_line" "$target_file"; then
+      continue
+    fi
+    printf '\n%s\n' "$source_line" >> "$target_file"
+  else
+    printf '%s\n' "$source_line" > "$target_file"
+  fi
+  echo "Added $source_file to $target_file"
 done
 
 echo "Open a new terminal, or run: source ~/.zshrc"
