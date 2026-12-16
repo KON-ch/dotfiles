@@ -10,9 +10,7 @@ bash setup.sh
 
 Homebrew が未導入の場合は導入し、Git、mise、Codex CLI をインストールします。Git の依存パッケージは Homebrew が導入します。
 
-`~/.zshrc`、`~/.bashrc`、`~/.shellrc` に、このリポジトリ内の対応するファイルを読み込む `source` 行を追加します。ファイルがなければ作成します。既存のシンボリックリンクはそのまま使います。
-
-`~/.bash_profile` がなければ、リポジトリ内の `.bash_profile` を読み込むファイルを作成します。既存の `~/.bash_profile` がある場合、Bash のログイン時に `~/.bashrc` を読み込むかどうかはその設定に従います。
+`~/.zshrc`、`~/.bash_profile`、`~/.bashrc`、`~/.shellrc` が存在しない場合は、このリポジトリ内の対応するファイルへのシンボリックリンクを作成します。Git・Docker のエイリアスと関数は `.shellrc` で共有します。既存ファイルは変更しません。
 
 ## Linux
 
